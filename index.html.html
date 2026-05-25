@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sneha Joshi – AI & ML Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --teal:#0F6E56;--teal-light:#E1F5EE;--teal-mid:#1D9E75;
+  --dark:#12201C;--mid:#2c4a3e;--muted:#6b8f80;
+  --bg:#f7faf9;--white:#ffffff;
+  --font-serif:'DM Serif Display',serif;
+  --font-sans:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--dark);line-height:1.6;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(247,250,249,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(15,110,86,0.1);padding:0 2rem;}
+.nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;height:60px;}
+.nav-logo{font-family:var(--font-serif);font-size:1.2rem;color:var(--teal);text-decoration:none;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{text-decoration:none;font-size:.88rem;font-weight:500;color:var(--muted);letter-spacing:.02em;transition:color .2s;}
+.nav-links a:hover{color:var(--teal);}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:7rem 2rem 4rem;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(29,158,117,.12) 0%,transparent 70%);pointer-events:none;}
+.hero-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.hero-tag{display:inline-block;background:var(--teal-light);color:var(--teal);font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.35rem .9rem;border-radius:20px;margin-bottom:1.2rem;}
+.hero h1{font-family:var(--font-serif);font-size:clamp(2.4rem,5vw,3.8rem);line-height:1.1;color:var(--dark);margin-bottom:1rem;}
+.hero h1 em{font-style:italic;color:var(--teal);}
+.hero-desc{font-size:1rem;color:var(--muted);max-width:420px;margin-bottom:2rem;line-height:1.75;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-primary{background:var(--teal);color:#fff;padding:.75rem 1.75rem;border-radius:6px;text-decoration:none;font-weight:500;font-size:.9rem;transition:background .2s,transform .15s;}
+.btn-primary:hover{background:var(--teal-mid);transform:translateY(-1px);}
+.btn-ghost{border:1.5px solid var(--teal);color:var(--teal);padding:.75rem 1.75rem;border-radius:6px;text-decoration:none;font-weight:500;font-size:.9rem;transition:background .2s;}
+.btn-ghost:hover{background:var(--teal-light);}
+.hero-card{background:var(--white);border:1px solid rgba(15,110,86,.12);border-radius:16px;padding:2rem;box-shadow:0 8px 40px rgba(15,110,86,.08);}
+.hero-card-head{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;}
+.avatar{width:52px;height:52px;border-radius:50%;background:var(--teal-light);display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-size:1.3rem;color:var(--teal);}
+.hero-card-head div p{font-weight:600;font-size:.95rem;}
+.hero-card-head div span{font-size:.82rem;color:var(--muted);}
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+.stat{background:var(--bg);border-radius:10px;padding:.9rem 1rem;}
+.stat-n{font-family:var(--font-serif);font-size:1.6rem;color:var(--teal);}
+.stat-l{font-size:.78rem;color:var(--muted);margin-top:.1rem;}
+.skill-tags{margin-top:1.2rem;display:flex;flex-wrap:wrap;gap:.5rem;}
+.skill-tag{background:var(--teal-light);color:var(--teal);font-size:.75rem;font-weight:500;padding:.25rem .7rem;border-radius:20px;}
+
+/* SECTIONS */
+section{padding:5rem 2rem;}
+.section-inner{max-width:1100px;margin:auto;}
+.section-label{font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:.5rem;}
+.section-title{font-family:var(--font-serif);font-size:clamp(1.8rem,3vw,2.4rem);color:var(--dark);margin-bottom:2.5rem;}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:4rem;align-items:start;}
+.about-text p{color:var(--muted);line-height:1.8;margin-bottom:1rem;font-size:.95rem;}
+.info-list{list-style:none;display:flex;flex-direction:column;gap:.75rem;}
+.info-list li{display:flex;align-items:center;gap:.75rem;font-size:.88rem;}
+.info-icon{width:32px;height:32px;border-radius:8px;background:var(--teal-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.info-icon svg{width:16px;height:16px;fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round;}
+.info-list span{color:var(--muted);}
+.info-list strong{color:var(--dark);}
+
+/* EXPERIENCE */
+.exp-card{background:var(--white);border:1px solid rgba(15,110,86,.1);border-radius:12px;padding:1.5rem 1.75rem;display:flex;gap:1.25rem;}
+.exp-dot{width:12px;height:12px;border-radius:50%;background:var(--teal);margin-top:5px;flex-shrink:0;}
+.exp-title{font-weight:600;font-size:1rem;color:var(--dark);}
+.exp-sub{font-size:.85rem;color:var(--muted);margin:.2rem 0 .75rem;}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:.4rem;}
+.exp-bullets li{font-size:.88rem;color:var(--muted);padding-left:1rem;position:relative;}
+.exp-bullets li::before{content:'→';position:absolute;left:0;color:var(--teal);}
+.exp-date{margin-left:auto;font-size:.8rem;color:var(--muted);white-space:nowrap;flex-shrink:0;}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;}
+.proj-card{background:var(--white);border:1px solid rgba(15,110,86,.1);border-radius:12px;padding:1.5rem;transition:transform .2s,box-shadow .2s;}
+.proj-card:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(15,110,86,.1);}
+.proj-icon{width:44px;height:44px;border-radius:10px;background:var(--teal-light);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;font-size:1.3rem;}
+.proj-title{font-weight:600;font-size:.95rem;color:var(--dark);margin-bottom:.4rem;}
+.proj-tech{font-size:.75rem;color:var(--teal);font-weight:500;margin-bottom:.75rem;}
+.proj-desc{font-size:.85rem;color:var(--muted);line-height:1.65;}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;}
+.skill-group{background:var(--white);border:1px solid rgba(15,110,86,.1);border-radius:12px;padding:1.25rem 1.5rem;}
+.skill-group-title{font-weight:600;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin-bottom:.75rem;}
+.skill-pills{display:flex;flex-wrap:wrap;gap:.45rem;}
+.skill-pill{background:var(--bg);border:1px solid rgba(15,110,86,.12);color:var(--mid);font-size:.78rem;padding:.28rem .65rem;border-radius:20px;}
+
+/* EDUCATION */
+.edu-timeline{display:flex;flex-direction:column;gap:1rem;}
+.edu-card{background:var(--white);border:1px solid rgba(15,110,86,.1);border-radius:12px;padding:1.25rem 1.5rem;display:flex;justify-content:space-between;align-items:start;gap:1rem;}
+.edu-deg{font-weight:600;font-size:.95rem;color:var(--dark);}
+.edu-inst{font-size:.85rem;color:var(--muted);margin:.25rem 0;}
+.edu-grade{display:inline-block;background:var(--teal-light);color:var(--teal);font-size:.78rem;font-weight:600;padding:.2rem .65rem;border-radius:20px;}
+.edu-year{font-size:.82rem;color:var(--muted);white-space:nowrap;}
+
+/* CERTS */
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.85rem;}
+.cert-card{background:var(--white);border:1px solid rgba(15,110,86,.1);border-radius:10px;padding:1rem 1.25rem;display:flex;align-items:center;gap:.75rem;}
+.cert-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);flex-shrink:0;}
+.cert-name{font-size:.85rem;color:var(--mid);}
+
+/* CONTACT */
+.contact-bg{background:var(--teal);border-radius:20px;padding:3.5rem;text-align:center;color:#fff;}
+.contact-bg h2{font-family:var(--font-serif);font-size:2rem;margin-bottom:.75rem;}
+.contact-bg p{opacity:.8;margin-bottom:2rem;font-size:.95rem;}
+.contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;}
+.contact-link{background:rgba(255,255,255,.15);color:#fff;padding:.6rem 1.4rem;border-radius:8px;text-decoration:none;font-size:.88rem;font-weight:500;transition:background .2s;}
+.contact-link:hover{background:rgba(255,255,255,.25);}
+
+/* FOOTER */
+footer{text-align:center;padding:2rem;font-size:.82rem;color:var(--muted);}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero-inner,.about-grid{grid-template-columns:1fr;}
+  .hero-card{display:none;}
+  .edu-card{flex-direction:column;}
+}
+
+/* FADE IN */
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease;}
+.fade-in.visible{opacity:1;transform:none;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">Sneha Joshi</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="fade-in">
+      <div class="hero-tag">Open to Opportunities</div>
+      <h1>Building the <em>future</em> with AI &amp; Machine Learning</h1>
+      <p class="hero-desc">B.Tech student at SRM IST specializing in AI &amp; ML — passionate about solving real-world problems through intelligent systems, data, and clean code.</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="#contact" class="btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-card fade-in" style="transition-delay:.15s">
+      <div class="hero-card-head">
+        <div class="avatar">SJ</div>
+        <div>
+          <p>Sneha Joshi</p>
+          <span>AI &amp; ML Engineer · Delhi</span>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat">
+          <div class="stat-n">7.97</div>
+          <div class="stat-l">Current CGPA</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n">4+</div>
+          <div class="stat-l">Projects Built</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n">7+</div>
+          <div class="stat-l">Certifications</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n">2026</div>
+          <div class="stat-l">Available From</div>
+        </div>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Machine Learning</span>
+        <span class="skill-tag">MySQL</span>
+        <span class="skill-tag">PowerBI</span>
+        <span class="skill-tag">Cybersecurity</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background:var(--white);">
+  <div class="section-inner">
+    <div class="section-label">About Me</div>
+    <h2 class="section-title">Who I Am</h2>
+    <div class="about-grid fade-in">
+      <div class="about-text">
+        <p>I'm a third-year B.Tech student at SRM Institute of Science and Technology, Ghaziabad, specializing in Computer Science with a focus on Artificial Intelligence and Machine Learning.</p>
+        <p>I love turning complex problems into elegant solutions — whether that's building a smart parking system using graph algorithms, detecting fake news with NLP, or visualizing business insights through interactive dashboards.</p>
+        <p>I recently completed a Cyber Security internship at the Airport Authority of India, where I worked on network monitoring and threat detection — expanding my skill set beyond ML into security engineering.</p>
+      </div>
+      <ul class="info-list">
+        <li>
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          </div>
+          <div><span>Location</span><br/><strong>Delhi, India</strong></div>
+        </li>
+        <li>
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 8 10 6 10-6"/></svg>
+          </div>
+          <div><span>Email</span><br/><strong>joshisneha051@gmail.com</strong></div>
+        </li>
+        <li>
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.8 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.71 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.69a16 16 0 0 0 6 6l1.06-1.06a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div><span>Phone</span><br/><strong>+91 9528613622</strong></div>
+        </li>
+        <li>
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M18 21v-2a4 4 0 0 0-4-4H4a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          </div>
+          <div><span>LinkedIn</span><br/><strong>Sneha Joshi</strong></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label">Work</div>
+    <h2 class="section-title">Experience</h2>
+    <div class="exp-card fade-in">
+      <div class="exp-dot" style="margin-top:6px;"></div>
+      <div style="flex:1;">
+        <div class="exp-title">Cyber Security Intern</div>
+        <div class="exp-sub">Airport Authority of India, Delhi</div>
+        <ul class="exp-bullets">
+          <li>Monitored network security systems and assisted in identifying vulnerabilities across critical infrastructure.</li>
+          <li>Gained hands-on exposure to threat detection workflows and cybersecurity best practices.</li>
+          <li>Worked with security tools including Wazuh for log monitoring and intrusion detection.</li>
+        </ul>
+      </div>
+      <div class="exp-date">Dec 2025 – Jan 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="background:var(--white);">
+  <div class="section-inner">
+    <div class="section-label">Portfolio</div>
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="proj-grid">
+      <div class="proj-card fade-in">
+        <div class="proj-icon">🚗</div>
+        <div class="proj-title">Smart Parking Allocation System</div>
+        <div class="proj-tech">C · Data Structures · Graph Algorithms</div>
+        <p class="proj-desc">Designed a parking system using Dijkstra's Algorithm to dynamically identify the nearest available parking slot with optimal path computation.</p>
+      </div>
+      <div class="proj-card fade-in" style="transition-delay:.1s">
+        <div class="proj-icon">🏦</div>
+        <div class="proj-title">Bank Management System</div>
+        <div class="proj-tech">Python · MySQL · HTML · CSS</div>
+        <p class="proj-desc">Full-stack banking application supporting account creation, transactions, balance queries, and user authentication with a clean web interface.</p>
+      </div>
+      <div class="proj-card fade-in" style="transition-delay:.2s">
+        <div class="proj-icon">📊</div>
+        <div class="proj-title">PowerBI Analytics Dashboard</div>
+        <div class="proj-tech">PowerBI · Excel</div>
+        <p class="proj-desc">Interactive business intelligence dashboard visualizing KPIs, revenue trends, and operational metrics to support data-driven decision making.</p>
+      </div>
+      <div class="proj-card fade-in" style="transition-delay:.3s">
+        <div class="proj-icon">🔍</div>
+        <div class="proj-title">Fake News Detection System</div>
+        <div class="proj-tech">Python · Machine Learning · NLP</div>
+        <p class="proj-desc">ML model leveraging NLP techniques to classify news articles as real or fake, trained on large-scale labeled datasets with strong accuracy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">Expertise</div>
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-grid fade-in">
+      <div class="skill-group">
+        <div class="skill-group-title">Languages</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Python</span><span class="skill-pill">Java</span><span class="skill-pill">C</span><span class="skill-pill">SQL</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">AI / ML</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Machine Learning</span><span class="skill-pill">NLP</span><span class="skill-pill">Data Analytics</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Tools & Platforms</div>
+        <div class="skill-pills">
+          <span class="skill-pill">PowerBI</span><span class="skill-pill">MySQL</span><span class="skill-pill">Excel</span><span class="skill-pill">Wazuh</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Core CS</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Data Structures</span><span class="skill-pill">DBMS</span><span class="skill-pill">OOP</span><span class="skill-pill">Algorithms</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Security</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Cybersecurity</span><span class="skill-pill">Network Security</span><span class="skill-pill">Threat Detection</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Soft Skills</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Leadership</span><span class="skill-pill">Problem Solving</span><span class="skill-pill">Communication</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section style="background:var(--white);">
+  <div class="section-inner">
+    <div class="section-label">Background</div>
+    <h2 class="section-title">Education</h2>
+    <div class="edu-timeline">
+      <div class="edu-card fade-in">
+        <div>
+          <div class="edu-deg">B.Tech – CSE (Artificial Intelligence &amp; Machine Learning)</div>
+          <div class="edu-inst">SRM Institute of Science and Technology, Ghaziabad</div>
+          <span class="edu-grade">CGPA: 7.97 / 10</span>
+        </div>
+        <div class="edu-year">2023 – 2027</div>
+      </div>
+      <div class="edu-card fade-in">
+        <div>
+          <div class="edu-deg">Class XII – CBSE</div>
+          <div class="edu-inst">Sachdeva Public School, Delhi</div>
+          <span class="edu-grade">67.2%</span>
+        </div>
+        <div class="edu-year">2023</div>
+      </div>
+      <div class="edu-card fade-in">
+        <div>
+          <div class="edu-deg">Class X – CBSE</div>
+          <div class="edu-inst">Sachdeva Public School, Delhi</div>
+          <span class="edu-grade">80%</span>
+        </div>
+        <div class="edu-year">2021</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section>
+  <div class="section-inner">
+    <div class="section-label">Credentials</div>
+    <h2 class="section-title">Certifications</h2>
+    <div class="cert-grid fade-in">
+      <div class="cert-card"><div class="cert-dot"></div><div class="cert-name">Fortinet Fundamentals in Cyber Security</div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div class="cert-name">Fortinet Associate in CyberSecurity</div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div class="cert-name">Accenture Software Engineering Job Simulation</div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div class="cert-name">Tata GenAI Powered Data Analytics Simulation</div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div class="cert-name">British Airways Data Science Job Simulation</div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div class="cert-name">Deloitte Data Analytics Job Simulation</div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div class="cert-name">Google Cloud: Introduction to Generative AI</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:var(--white);">
+  <div class="section-inner">
+    <div class="contact-bg fade-in">
+      <h2>Let's Work Together</h2>
+      <p>Open to internships, projects, and collaborations in AI, ML, Data Science, or Cybersecurity.</p>
+      <div class="contact-links">
+        <a href="mailto:joshisneha051@gmail.com" class="contact-link">✉ Email Me</a>
+        <a href="https://linkedin.com" class="contact-link">in LinkedIn</a>
+        <a href="tel:+919528613622" class="contact-link">📞 Call</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Sneha Joshi · Delhi, India</p>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold: 0.1});
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
